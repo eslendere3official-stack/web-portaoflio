@@ -1,0 +1,165 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Open+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-display: "DM Sans", "Inter", sans-serif;
+  --font-sans: "Open Sans", "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --font-serif: "Playfair Display", "Georgia", serif;
+  
+  --color-primary: #050505;
+  --color-card-bg: rgba(18, 18, 18, 0.6);
+  --color-neon-purple: #a855f7;
+  --color-neon-violet: #7c3aed;
+  --color-neon-emerald: #10b981;
+  --color-neon-cyan: #06b6d4;
+}
+
+@layer base {
+  html, body {
+    background-color: #030303;
+    color: #f9fafb;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    overflow-x: hidden;
+    scroll-behavior: auto; /* Handled by Lenis in JS */
+  }
+
+  p {
+    font-size: 1.05rem; /* ~17px/18px comfortable size */
+    line-height: 1.75;
+    color: #e5e7eb; /* much brighter and easier to read than stone-400/500 */
+  }
+
+  /* Custom selection */
+  ::selection {
+    background: rgba(168, 85, 247, 0.3);
+    color: #ffffff;
+  }
+}
+
+@layer utilities {
+  /* Text clamp utilities for fluid typography scale */
+  .text-reveal-clip {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #050505;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2a2a2a;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3e3e3e;
+  }
+
+  /* Mask transitions for images */
+  .mask-reveal-img {
+    mask-image: radial-gradient(circle, black 40%, transparent 80%);
+    mask-size: 100% 100%;
+    -webkit-mask-image: radial-gradient(circle, black 40%, transparent 80%);
+    -webkit-mask-size: 100% 100%;
+  }
+
+  /* Circular rotating text rotation keyframes */
+  @keyframes spin-slow {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  
+  .animate-spin-slow {
+    animation: spin-slow 12s linear infinite;
+  }
+
+  /* Pulsing animation for high-impact buttons */
+  @keyframes pulseglow {
+    0%, 100% {
+      box-shadow: 0 0 15px rgba(168, 85, 247, 0.4), 0 0 30px rgba(6, 182, 212, 0.2);
+    }
+    50% {
+      box-shadow: 0 0 25px rgba(168, 85, 247, 0.7), 0 0 45px rgba(6, 182, 212, 0.5);
+    }
+  }
+
+  .animate-pulse-glow {
+    animation: pulseglow 3s infinite ease-in-out;
+  }
+
+  @keyframes marquee-left {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  @keyframes marquee-right {
+    0% { transform: translateX(-50%); }
+    100% { transform: translateX(0); }
+  }
+
+  .animate-marquee-left {
+    display: flex;
+    width: max-content;
+    animation: marquee-left 45s linear infinite;
+  }
+
+  .animate-marquee-right {
+    display: flex;
+    width: max-content;
+    animation: marquee-right 45s linear infinite;
+  }
+
+  .animate-marquee-left:hover,
+  .animate-marquee-right:hover {
+    animation-play-state: paused;
+  }
+
+  @keyframes rotate-gradient {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  .neon-border-wrapper {
+    position: relative;
+    overflow: hidden;
+    padding: 1.5px; /* Subtle thin neon border */
+    border-radius: 24px;
+  }
+
+  .neon-border-wrapper::before {
+    content: '';
+    position: absolute;
+    width: 250%;
+    height: 250%;
+    top: -75%;
+    left: -75%;
+    background: conic-gradient(
+      from 0deg,
+      transparent 0%,
+      transparent 35%,
+      #a855f7 45%,
+      #06b6d4 50%,
+      #34d399 55%,
+      transparent 65%,
+      transparent 100%
+    );
+    animation: rotate-gradient 8s linear infinite;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .neon-border-content {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    height: 100%;
+    background: #050505;
+    border-radius: 22.5px;
+  }
+}
+
+
